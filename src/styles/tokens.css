@@ -1,0 +1,44 @@
+:root {
+  /* Core Palette */
+  --bg: #0A0A0B;
+  --surface: #141417;
+  --surface-elevated: #19191E;
+  --border: #232329;
+  --border-strong: #32323B;
+  --text: #F5F5F7;
+  --text-muted: #9A9AA6;
+  --text-dim: #6C6C78;
+  --accent: #FF6B2C;
+  --accent-soft: rgba(255, 107, 44, 0.14);
+  --green: #38D399;
+  --red: #FF4D5A;
+
+  /* VS Code Dark Modern Syntax Tokens */
+  --ide-bg: #18181B;
+  --ide-sidebar: #141417;
+  --ide-tab: #1E1E24;
+  --syn-kw: #569CD6;
+  --syn-type: #4EC9B0;
+  --syn-str: #CE9178;
+  --syn-fn: #DCDCAA;
+  --syn-cmt: #6A9955;
+  --syn-num: #B5CEA8;
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* White Single-Page ATS Print Isolation Fallback */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  body > *:not(#resume-print-root) {
+    display: none !important;
+  }
+}
