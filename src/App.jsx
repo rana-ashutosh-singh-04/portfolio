@@ -5,11 +5,12 @@ import Navbar from './components/layout/Navbar.jsx';
 import ChapterRail from './components/layout/ChapterRail.jsx';
 import SectionContainer from './components/ui/SectionContainer.jsx';
 import Toast from './components/ui/Toast.jsx';
-import Button from './components/ui/Button.jsx';
+import HeroSection from './components/sections/HeroSection.jsx';
+import IdeSection from './components/sections/IdeSection.jsx';
 
 /**
- * Root application shell (Phase 3, Step 1: feat/01-layout-smooth-scroll).
- * Individual sections replace placeholders incrementally on feature branches.
+ * Root application shell (Phase 3, Step 3: feat/03-vscode-workspace).
+ * Chapters 03-09 remain lightweight slots until their feature branches.
  */
 export default function App() {
   const { scrollProgress, activeChapter, scrollToHref } = useLenisScroll();
@@ -36,27 +37,25 @@ export default function App() {
       <ChapterRail activeChapter={activeChapter} onNavigate={scrollToHref} />
 
       <main>
-        {CHAPTERS.map((chapter) => (
+        <HeroSection onNavigate={scrollToHref} onShowToast={showToast} />
+        <IdeSection onShowToast={showToast} />
+
+        {CHAPTERS.slice(2).map((chapter) => (
           <SectionContainer
             key={chapter.id}
             id={chapter.href.slice(1)}
             chapter={chapter.id}
           >
-            <div className="flex min-h-[40vh] flex-col items-start justify-center gap-4">
+            <div className="flex min-h-[36vh] flex-col items-start justify-center gap-3">
               <span className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
                 Chapter {chapter.id} · Layout Slot Ready
               </span>
-              <h2 className="font-display text-4xl font-bold tracking-tight">
+              <h2 className="font-display text-3xl font-bold tracking-tight">
                 {chapter.title}
               </h2>
               <p className="max-w-xl text-sm text-ink-muted">
-                Lenis smooth scroll, chapter rail tracking, and reusable primitives are active. This slot will be replaced in its dedicated Phase 3 feature branch.
+                Placeholder slot awaiting its dedicated Phase 3 feature branch.
               </p>
-              {chapter.id === '01' && (
-                <Button onClick={() => showToast('Toast & UI primitives working cleanly!')}>
-                  Test Toast Notification
-                </Button>
-              )}
             </div>
           </SectionContainer>
         ))}
