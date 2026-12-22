@@ -7,10 +7,11 @@ import SectionContainer from './components/ui/SectionContainer.jsx';
 import Toast from './components/ui/Toast.jsx';
 import HeroSection from './components/sections/HeroSection.jsx';
 import IdeSection from './components/sections/IdeSection.jsx';
+import OsSkillsSection from './components/sections/OsSkillsSection.jsx';
 
 /**
- * Root application shell (Phase 3, Step 3: feat/03-vscode-workspace).
- * Chapters 03-09 remain lightweight slots until their feature branches.
+ * Root application shell (Phase 3, Step 4: feat/04-os-skills).
+ * Chapters 04-09 remain lightweight slots until their feature branches.
  */
 export default function App() {
   const { scrollProgress, activeChapter, scrollToHref } = useLenisScroll();
@@ -39,8 +40,9 @@ export default function App() {
       <main>
         <HeroSection onNavigate={scrollToHref} onShowToast={showToast} />
         <IdeSection onShowToast={showToast} />
+        <OsSkillsSection />
 
-        {CHAPTERS.slice(2).map((chapter) => (
+        {CHAPTERS.slice(3).map((chapter) => (
           <SectionContainer
             key={chapter.id}
             id={chapter.href.slice(1)}
