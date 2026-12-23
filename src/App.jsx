@@ -9,10 +9,11 @@ import HeroSection from './components/sections/HeroSection.jsx';
 import IdeSection from './components/sections/IdeSection.jsx';
 import OsSkillsSection from './components/sections/OsSkillsSection.jsx';
 import ProjectsSection from './components/sections/ProjectsSection.jsx';
+import DsaSection from './components/sections/DsaSection.jsx';
 
 /**
- * Root application shell (Phase 3, Step 5: feat/05-projects-showcase).
- * Chapters 05-09 remain lightweight slots until their feature branches.
+ * Root application shell (Phase 3, Step 6: feat/06-dsa-universe).
+ * Chapters 06-09 remain lightweight slots until their feature branches.
  */
 export default function App() {
   const { scrollProgress, activeChapter, scrollToHref } = useLenisScroll();
@@ -43,8 +44,9 @@ export default function App() {
         <IdeSection onShowToast={showToast} />
         <OsSkillsSection />
         <ProjectsSection />
+        <DsaSection />
 
-        {CHAPTERS.slice(4).map((chapter) => (
+        {CHAPTERS.slice(5).map((chapter) => (
           <SectionContainer
             key={chapter.id}
             id={chapter.href.slice(1)}
