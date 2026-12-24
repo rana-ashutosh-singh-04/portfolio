@@ -10,10 +10,12 @@ import IdeSection from './components/sections/IdeSection.jsx';
 import OsSkillsSection from './components/sections/OsSkillsSection.jsx';
 import ProjectsSection from './components/sections/ProjectsSection.jsx';
 import DsaSection from './components/sections/DsaSection.jsx';
+import TimelineSection from './components/sections/TimelineSection.jsx';
+import AskAiSection from './components/sections/AskAiSection.jsx';
 
 /**
- * Root application shell (Phase 3, Step 6: feat/06-dsa-universe).
- * Chapters 06-09 remain lightweight slots until their feature branches.
+ * Root application shell (Phase 3, Step 8: feat/08-ask-ashutosh-ai).
+ * Chapters 08-09 remain lightweight slots until their feature branches.
  */
 export default function App() {
   const { scrollProgress, activeChapter, scrollToHref } = useLenisScroll();
@@ -45,8 +47,10 @@ export default function App() {
         <OsSkillsSection />
         <ProjectsSection />
         <DsaSection />
+        <TimelineSection />
+        <AskAiSection />
 
-        {CHAPTERS.slice(5).map((chapter) => (
+        {CHAPTERS.slice(7).map((chapter) => (
           <SectionContainer
             key={chapter.id}
             id={chapter.href.slice(1)}
