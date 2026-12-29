@@ -1,9 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
-import { CHAPTERS } from './data/navigation.js';
 import { useLenisScroll } from './hooks/useLenisScroll.js';
 import Navbar from './components/layout/Navbar.jsx';
 import ChapterRail from './components/layout/ChapterRail.jsx';
-import SectionContainer from './components/ui/SectionContainer.jsx';
 import Toast from './components/ui/Toast.jsx';
 import HeroSection from './components/sections/HeroSection.jsx';
 import IdeSection from './components/sections/IdeSection.jsx';
@@ -13,10 +11,10 @@ import DsaSection from './components/sections/DsaSection.jsx';
 import TimelineSection from './components/sections/TimelineSection.jsx';
 import AskAiSection from './components/sections/AskAiSection.jsx';
 import MiniGameSection from './components/sections/MiniGameSection.jsx';
+import ContactSection from './components/sections/ContactSection.jsx';
 
 /**
- * Root application shell (Phase 3, Step 9: feat/09-mini-game).
- * Chapter 09 (Contact & Footer) completes Phase 3 on the next branch.
+ * Root application shell — all 9 Phase 3 sections mounted.
  */
 export default function App() {
   const { scrollProgress, activeChapter, scrollToHref } = useLenisScroll();
@@ -51,26 +49,7 @@ export default function App() {
         <TimelineSection />
         <AskAiSection />
         <MiniGameSection onShowToast={showToast} />
-
-        {CHAPTERS.slice(8).map((chapter) => (
-          <SectionContainer
-            key={chapter.id}
-            id={chapter.href.slice(1)}
-            chapter={chapter.id}
-          >
-            <div className="flex min-h-[36vh] flex-col items-start justify-center gap-3">
-              <span className="font-mono text-xs uppercase tracking-[0.14em] text-accent">
-                Chapter {chapter.id} · Layout Slot Ready
-              </span>
-              <h2 className="font-display text-3xl font-bold tracking-tight">
-                {chapter.title}
-              </h2>
-              <p className="max-w-xl text-sm text-ink-muted">
-                Placeholder slot awaiting its dedicated Phase 3 feature branch.
-              </p>
-            </div>
-          </SectionContainer>
-        ))}
+        <ContactSection onShowToast={showToast} />
       </main>
 
       <Toast message={toastMessage} />
