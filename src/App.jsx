@@ -12,10 +12,11 @@ import ProjectsSection from './components/sections/ProjectsSection.jsx';
 import DsaSection from './components/sections/DsaSection.jsx';
 import TimelineSection from './components/sections/TimelineSection.jsx';
 import AskAiSection from './components/sections/AskAiSection.jsx';
+import MiniGameSection from './components/sections/MiniGameSection.jsx';
 
 /**
- * Root application shell (Phase 3, Step 8: feat/08-ask-ashutosh-ai).
- * Chapters 08-09 remain lightweight slots until their feature branches.
+ * Root application shell (Phase 3, Step 9: feat/09-mini-game).
+ * Chapter 09 (Contact & Footer) completes Phase 3 on the next branch.
  */
 export default function App() {
   const { scrollProgress, activeChapter, scrollToHref } = useLenisScroll();
@@ -49,8 +50,9 @@ export default function App() {
         <DsaSection />
         <TimelineSection />
         <AskAiSection />
+        <MiniGameSection onShowToast={showToast} />
 
-        {CHAPTERS.slice(7).map((chapter) => (
+        {CHAPTERS.slice(8).map((chapter) => (
           <SectionContainer
             key={chapter.id}
             id={chapter.href.slice(1)}
