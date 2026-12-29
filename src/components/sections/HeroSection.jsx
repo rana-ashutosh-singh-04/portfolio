@@ -49,7 +49,7 @@ export default function HeroSection({ onNavigate, onShowToast }) {
             <br />
             <span>{PROFILE.lastName}</span>
             <span className="ml-2 font-serif text-[clamp(2.6rem,5vw,4.2rem)] font-normal italic text-accent">
-              engineer.
+              SWE.
             </span>
           </h1>
 
