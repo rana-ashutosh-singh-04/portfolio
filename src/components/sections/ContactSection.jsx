@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import emailjs from '@emailjs/browser';
 import { ArrowRight, ArrowUpRight, Copy } from 'lucide-react';
 import { PROFILE } from '../../data/profile.js';
 import { validateContactForm } from '../../utils/formValidator.js';
@@ -9,12 +10,13 @@ import Footer from '../layout/Footer.jsx';
 const INITIAL_FORM = { name: '', email: '', subject: '', message: '' };
 
 /**
- * Section 09 — Validated Contact Form, Direct Metadata & Editorial Footer.
+ * Section 09 — Validated Contact Form (EmailJS), Direct Metadata & Editorial Footer.
  *
  * @param {{ onShowToast: (msg: string) => void }} props
  */
 export default function ContactSection({ onShowToast }) {
   const [values, setValues] = useState(INITIAL_FORM);
+  const [isSending, setIsSending] = useState(false);
   const [status, setStatus] = useState({ type: 'idle', message: '' });
 
   const handleChange = (e) => {
@@ -31,7 +33,7 @@ export default function ContactSection({ onShowToast }) {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const result = validateContactForm(values);
     if (!result.valid) {
@@ -39,12 +41,49 @@ export default function ContactSection({ onShowToast }) {
       return;
     }
 
-    setStatus({
-      type: 'success',
-      message: `Thanks ${values.name.trim()}! Message validated for ${PROFILE.email}.`
-    });
-    onShowToast('Message validated — ready for backend / EmailJS hook');
-    setValues(INITIAL_FORM);
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setStatus({
+        type: 'error',
+        message: 'Email service is not configured. Check your VITE_EMAILJS_* env variables.'
+      });
+      return;
+    }
+
+    setIsSending(true);
+    setStatus({ type: 'idle', message: '' });
+
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          name: values.name.trim(),
+          email: values.email.trim(),
+          subject: values.subject.trim(),
+          message: values.message.trim()
+        },
+        { publicKey }
+      );
+
+      setStatus({
+        type: 'success',
+        message: `Thanks ${values.name.trim()}! Your message has been sent to ${PROFILE.email}.`
+      });
+      onShowToast('Email sent successfully!');
+      setValues(INITIAL_FORM);
+    } catch {
+      setStatus({
+        type: 'error',
+        message: `Failed to send right now. Please email ${PROFILE.email} directly.`
+      });
+      onShowToast('Could not send email — please try again');
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -178,10 +217,11 @@ export default function ContactSection({ onShowToast }) {
           <div className="flex flex-wrap items-center gap-3.5">
             <button
               type="submit"
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-bg transition-transform hover:-translate-y-0.5 hover:bg-[#FF7E47]"
+              disabled={isSending}
+              className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-bg transition-transform hover:-translate-y-0.5 hover:bg-[#FF7E47] disabled:cursor-not-allowed disabled:opacity-60"
             >
-              <span>Send Message</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              <span>{isSending ? 'Sending...' : 'Send Message'}</span>
+              {!isSending && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
             </button>
 
             {status.message && (
