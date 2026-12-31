@@ -15,6 +15,6 @@
     }
   ],
   "rewrites": [
-    { "source": "/((?!resume\\.pdf|favicon\\.svg|assets/).*)", "destination": "/index.html" }
+    { "source": "/((?!resume\\.pdf|favicon\\.svg|robots\\.txt|sitemap\\.xml|assets/).*)", "destination": "/index.html" }
   ]
 }
